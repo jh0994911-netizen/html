@@ -1,0 +1,825 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:transparent}
+.wrap{max-width:860px;margin:0 auto;padding:0 0 2rem}
+.hero{padding:1.5rem 0 1rem;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1rem}
+.hero h1{font-size:20px;font-weight:500;letter-spacing:-.02em;margin-bottom:4px}
+.hero p{font-size:13px;color:var(--color-text-secondary)}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:500;margin-right:6px;background:var(--color-background-success);color:var(--color-text-success)}
+.badge.b{background:var(--color-background-info);color:var(--color-text-info)}
+.badge.c{background:var(--color-background-warning);color:var(--color-text-warning)}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:1.25rem;border-bottom:0.5px solid var(--color-border-tertiary);padding-bottom:0}
+.tab{font-size:12px;padding:6px 12px;cursor:pointer;color:var(--color-text-secondary);border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-0.5px;font-family:var(--font-sans);white-space:nowrap;transition:color .15s}
+.tab.active{color:var(--color-text-primary);border-bottom:2px solid var(--color-text-primary);font-weight:500}
+.tab:hover{color:var(--color-text-primary)}
+.panel{display:none}.panel.active{display:block}
+h2{font-size:16px;font-weight:500;margin:1.25rem 0 .5rem}
+h3{font-size:14px;font-weight:500;margin:1rem 0 .35rem;color:var(--color-text-secondary)}
+p{font-size:13px;line-height:1.7;margin-bottom:.6rem;color:var(--color-text-primary)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.75rem 0}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:.75rem 0}
+.card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem}
+.card h3{margin-top:0;color:var(--color-text-primary);font-size:13px}
+.card p{font-size:12.5px}
+.chip{display:inline-block;font-size:11px;padding:2px 7px;border-radius:4px;margin:2px 2px 2px 0;background:var(--color-background-tertiary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary)}
+ul{padding-left:1.2rem;font-size:13px;line-height:1.8;color:var(--color-text-primary)}
+li{margin-bottom:1px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:.75rem 0}
+th{text-align:left;padding:7px 10px;font-weight:500;font-size:12px;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-secondary)}
+td{padding:7px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top;line-height:1.5}
+tr:last-child td{border-bottom:none}
+.flow{display:flex;flex-direction:column;gap:4px;margin:.75rem 0}
+.fstep{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);font-size:12.5px}
+.fnum{min-width:20px;height:20px;border-radius:50%;background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--color-text-secondary)}
+.arch{font-family:var(--font-mono);font-size:11.5px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:1rem;line-height:1.8;white-space:pre;overflow-x:auto;margin:.75rem 0}
+.chat{display:flex;flex-direction:column;gap:8px;margin:.75rem 0}
+.msg{max-width:78%;padding:8px 12px;border-radius:var(--border-radius-lg);font-size:12.5px;line-height:1.55}
+.msg.bot{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.usr{background:var(--color-background-info);color:var(--color-text-info);align-self:flex-end;border-bottom-right-radius:4px}
+.lbl{font-size:10.5px;color:var(--color-text-secondary);margin-bottom:2px}
+.sep{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1rem 0}
+.week{display:flex;gap:10px;margin:.5rem 0;align-items:flex-start}
+.wk-num{font-size:11px;font-weight:500;min-width:56px;padding:3px 7px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:4px;text-align:center;color:var(--color-text-secondary)}
+.wk-body{font-size:12.5px;line-height:1.6;flex:1}
+.risk{display:flex;gap:10px;margin:.5rem 0;padding:10px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md)}
+.rsev{font-size:10px;padding:2px 6px;border-radius:3px;font-weight:500;min-width:44px;text-align:center;margin-top:1px}
+.rsev.hi{background:var(--color-background-danger);color:var(--color-text-danger)}
+.rsev.med{background:var(--color-background-warning);color:var(--color-text-warning)}
+.rsev.lo{background:var(--color-background-success);color:var(--color-text-success)}
+.prompt-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.85rem 1rem;font-family:var(--font-mono);font-size:11.5px;line-height:1.7;margin:.75rem 0;white-space:pre-wrap}
+.cost-row{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.cost-row:last-child{border-bottom:none;font-weight:500}
+.stat{text-align:center;padding:1rem}
+.stat .num{font-size:22px;font-weight:500;margin-bottom:2px}
+.stat .lbl2{font-size:12px;color:var(--color-text-secondary)}
+.pill{display:inline-block;font-size:11px;padding:1px 7px;border-radius:20px;margin:2px;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary)}
+.mvp-tag{font-size:10px;font-weight:500;padding:1px 6px;border-radius:3px;background:var(--color-background-success);color:var(--color-text-success);vertical-align:middle;margin-left:6px}
+.adv-tag{font-size:10px;font-weight:500;padding:1px 6px;border-radius:3px;background:var(--color-background-info);color:var(--color-text-info);vertical-align:middle;margin-left:6px}
+</style>
+
+<div class="wrap">
+<div class="hero">
+  <h1>EduBot — WhatsApp AI Platform for Academic Centers</h1>
+  <p style="margin-top:6px"><span class="badge">Product Blueprint</span><span class="badge b">Execution Ready</span><span class="badge c">11 Deliverables</span></p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="show(0)">1 Blueprint</button>
+  <button class="tab" onclick="show(1)">2 Features</button>
+  <button class="tab" onclick="show(2)">3 Architecture</button>
+  <button class="tab" onclick="show(3)">4 Database</button>
+  <button class="tab" onclick="show(4)">5 Conv Flows</button>
+  <button class="tab" onclick="show(5)">6 AI Prompts</button>
+  <button class="tab" onclick="show(6)">7 Monetization</button>
+  <button class="tab" onclick="show(7)">8 Roadmap</button>
+  <button class="tab" onclick="show(8)">9 Costs</button>
+  <button class="tab" onclick="show(9)">10 Risks</button>
+  <button class="tab" onclick="show(10)">11 Growth</button>
+</div>
+
+<!-- PANEL 1: BLUEPRINT -->
+<div class="panel active">
+  <h2>Product Blueprint</h2>
+  <h3>Vision</h3>
+  <p>Make every academic center operate like it has a 24×7 AI staff member — answering student doubts at midnight, alerting parents before absences spiral, and giving teachers data they'd normally never see.</p>
+
+  <h3>Product Name & Positioning</h3>
+  <div class="grid2">
+    <div class="card">
+      <h3>What it is</h3>
+      <p>An intelligent WhatsApp-native AI agent with role-based personas for Students, Teachers, Parents, and Management — all on one backend.</p>
+    </div>
+    <div class="card">
+      <h3>Why WhatsApp</h3>
+      <p>500M+ Indian users. Zero app install friction. Already used by teachers to share notes informally. Meet users where they are.</p>
+    </div>
+  </div>
+
+  <h3>Core Value Propositions</h3>
+  <div class="grid2">
+    <div class="card"><h3>Students</h3><p>24/7 tutor in their pocket. Doubt → Answer in seconds, not days.</p></div>
+    <div class="card"><h3>Teachers</h3><p>10× content creation speed. Auto-handle repetitive student queries.</p></div>
+    <div class="card"><h3>Parents</h3><p>Real-time visibility into child's performance without hassling teachers.</p></div>
+    <div class="card"><h3>Management</h3><p>Operational data on one dashboard. Zero manual reporting overhead.</p></div>
+  </div>
+
+  <h3>High-Level User Journey</h3>
+  <div class="flow">
+    <div class="fstep"><div class="fnum">1</div><div><b>Onboarding:</b> Student sends "Hi" to center's WhatsApp number → Bot detects new user → Asks for enrollment ID or mobile OTP → Detects role → Creates profile</div></div>
+    <div class="fstep"><div class="fnum">2</div><div><b>Intent Detection:</b> Every message → NLP classifies intent (doubt / homework / attendance / fee / announcement / escalation)</div></div>
+    <div class="fstep"><div class="fnum">3</div><div><b>Role-Gated Response:</b> Same question from student vs parent gets different data depth and tone</div></div>
+    <div class="fstep"><div class="fnum">4</div><div><b>Context Window:</b> Bot remembers last 10 turns per session. Session expires after 30 min idle.</div></div>
+    <div class="fstep"><div class="fnum">5</div><div><b>Escalation:</b> Bot detects frustration signals or "talk to teacher" → Routes to human via shared inbox</div></div>
+    <div class="fstep"><div class="fnum">6</div><div><b>Proactive Outreach:</b> Scheduled cron jobs send exam reminders, fee alerts, attendance warnings at optimal times</div></div>
+  </div>
+
+  <h3>Design Principles</h3>
+  <ul>
+    <li><b>One number, many personas</b> — single WhatsApp Business number handles all 4 roles</li>
+    <li><b>Hinglish-first</b> — model trained/prompted to handle code-switching naturally</li>
+    <li><b>Graceful degradation</b> — if AI unsure, hand off cleanly; never hallucinate student data</li>
+    <li><b>DPDP-compliant</b> — India's Digital Personal Data Protection Act compliance baked in from day 1</li>
+    <li><b>Async-first</b> — non-urgent messages queued; urgent (fees overdue, absent 3+ days) get priority webhook</li>
+  </ul>
+</div>
+
+<!-- PANEL 2: FEATURES -->
+<div class="panel">
+  <h2>Feature Breakdown</h2>
+
+  <h3>Students</h3>
+  <table>
+    <tr><th>Feature</th><th>MVP / Advanced</th><th>Implementation</th></tr>
+    <tr><td>AI doubt solving (text)</td><td><span class="mvp-tag">MVP</span></td><td>GPT-4o with subject-tagged system prompt + RAG on curriculum PDFs</td></tr>
+    <tr><td>Homework help step-by-step</td><td><span class="mvp-tag">MVP</span></td><td>Chain-of-thought prompting; refuse to give direct answers, scaffold instead</td></tr>
+    <tr><td>Exam prep (topic-wise Q&amp;A)</td><td><span class="mvp-tag">MVP</span></td><td>Generate 5 MCQs from topic, score, give explanations</td></tr>
+    <tr><td>Attendance self-check</td><td><span class="mvp-tag">MVP</span></td><td>DB query on student_id → return % + days absent</td></tr>
+    <tr><td>Class / exam reminders</td><td><span class="mvp-tag">MVP</span></td><td>Cron job at 7 AM, 6 PM for next-day events</td></tr>
+    <tr><td>Personalized study plan</td><td><span class="adv-tag">Advanced</span></td><td>Performance data → GPT generates adaptive weekly plan</td></tr>
+    <tr><td>Image-based doubt (photo of problem)</td><td><span class="adv-tag">Advanced</span></td><td>GPT-4o Vision via WhatsApp media webhook</td></tr>
+    <tr><td>Voice note doubt</td><td><span class="adv-tag">Advanced</span></td><td>Whisper transcription → GPT answer → TTS reply</td></tr>
+    <tr><td>Peer leaderboard</td><td><span class="adv-tag">Advanced</span></td><td>Redis sorted set per batch, opt-in privacy toggle</td></tr>
+  </table>
+
+  <h3>Teachers</h3>
+  <table>
+    <tr><th>Feature</th><th>MVP / Advanced</th><th>Implementation</th></tr>
+    <tr><td>Broadcast assignment to class</td><td><span class="mvp-tag">MVP</span></td><td>WhatsApp template messages to student group batch</td></tr>
+    <tr><td>Student performance summary</td><td><span class="mvp-tag">MVP</span></td><td>Aggregated DB stats → natural language summary via GPT</td></tr>
+    <tr><td>Auto-answer common queries</td><td><span class="mvp-tag">MVP</span></td><td>FAQ vector store; teacher pre-populates; bot serves matches</td></tr>
+    <tr><td>Quiz generation (from topic)</td><td><span class="mvp-tag">MVP</span></td><td>"Generate 10 MCQs on Algebra Ch3" → structured JSON → send to students</td></tr>
+    <tr><td>Note summarization</td><td><span class="adv-tag">Advanced</span></td><td>Teacher sends PDF → GPT summarizes → bot distributes</td></tr>
+    <tr><td>AI essay grader (rubric-based)</td><td><span class="adv-tag">Advanced</span></td><td>Student submits text → GPT grades against teacher rubric → feedback report</td></tr>
+    <tr><td>At-risk student alerts</td><td><span class="adv-tag">Advanced</span></td><td>ML model flags students below threshold → WhatsApp alert to teacher</td></tr>
+  </table>
+
+  <h3>Parents</h3>
+  <table>
+    <tr><th>Feature</th><th>MVP / Advanced</th><th>Implementation</th></tr>
+    <tr><td>Weekly performance digest</td><td><span class="mvp-tag">MVP</span></td><td>Cron: Friday 6 PM → auto-generate child's week summary</td></tr>
+    <tr><td>Attendance alert (absent today)</td><td><span class="mvp-tag">MVP</span></td><td>Attendance marked → trigger webhook → WhatsApp to parent</td></tr>
+    <tr><td>Fee due reminder</td><td><span class="mvp-tag">MVP</span></td><td>Fee table due_date cron → 7 days before, 1 day before, day-of alerts</td></tr>
+    <tr><td>Teacher message relay</td><td><span class="mvp-tag">MVP</span></td><td>Parent → bot → teacher inbox → reply → parent</td></tr>
+    <tr><td>Fee payment via link</td><td><span class="adv-tag">Advanced</span></td><td>Razorpay/PayU link generation via API → WhatsApp button message</td></tr>
+    <tr><td>PTM scheduling</td><td><span class="adv-tag">Advanced</span></td><td>Calendly-style slot booking via WhatsApp list messages</td></tr>
+  </table>
+
+  <h3>Management</h3>
+  <table>
+    <tr><th>Feature</th><th>MVP / Advanced</th><th>Implementation</th></tr>
+    <tr><td>Broadcast announcements</td><td><span class="mvp-tag">MVP</span></td><td>WhatsApp template blast to all / filtered segments</td></tr>
+    <tr><td>Attendance dashboard summary</td><td><span class="mvp-tag">MVP</span></td><td>Web dashboard + daily WhatsApp digest to admin</td></tr>
+    <tr><td>Fee collection status</td><td><span class="mvp-tag">MVP</span></td><td>Aggregated view: paid / pending / overdue by batch</td></tr>
+    <tr><td>Staff coordination bot</td><td><span class="adv-tag">Advanced</span></td><td>Leave requests, substitution alerts via WhatsApp</td></tr>
+    <tr><td>AI-generated reports (PDF)</td><td><span class="adv-tag">Advanced</span></td><td>GPT narrative + Puppeteer PDF → WhatsApp document message</td></tr>
+  </table>
+</div>
+
+<!-- PANEL 3: ARCHITECTURE -->
+<div class="panel">
+  <h2>System Architecture</h2>
+
+  <div class="arch">┌─────────────────────────────────────────────────────────┐
+│              WHATSAPP LAYER (Meta Cloud API)             │
+│  Webhook → Verify → Parse message type + sender number  │
+└───────────────────┬─────────────────────────────────────┘
+                    │ HTTPS POST
+┌───────────────────▼─────────────────────────────────────┐
+│              API GATEWAY (nginx / Kong)                  │
+│  Rate limiting · Auth header validation · SSL term       │
+└───────────────────┬─────────────────────────────────────┘
+                    │
+┌───────────────────▼─────────────────────────────────────┐
+│              MESSAGE ROUTER (Node.js / Fastify)          │
+│                                                          │
+│  1. Identify sender → lookup role (student/teacher/…)   │
+│  2. Load session context from Redis (TTL 30 min)         │
+│  3. Route to correct handler module                      │
+│  4. Call AI Orchestrator if needed                       │
+│  5. Send reply via WhatsApp Send API                     │
+└──────┬──────────────────────────┬───────────────────────┘
+       │                          │
+┌──────▼──────┐         ┌─────────▼────────────────────┐
+│  AI ENGINE  │         │   DATA SERVICE (Python/FastAPI)│
+│ (Python)    │         │                               │
+│             │         │  CRUD: students, attendance,  │
+│ GPT-4o API  │         │  fees, assignments, perf      │
+│ LangChain   │         │  PostgreSQL ORM (Prisma/      │
+│ RAG (Chroma │         │  SQLAlchemy)                  │
+│ vector DB)  │         │  Redis cache for hot data     │
+│ Whisper STT │         └──────────────┬────────────────┘
+│ Prompt mgr  │                        │
+└──────┬──────┘               ┌────────▼──────────┐
+       │                      │   PostgreSQL DB    │
+       └──────────────────────►   (Primary store)  │
+                              └────────────────────┘
+
+┌─────────────────────────────────────────────────────────┐
+│              SCHEDULER (BullMQ + Redis)                  │
+│  Cron jobs: reminders, digests, fee alerts, reports     │
+└─────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────┐
+│              ADMIN DASHBOARD (Next.js)                   │
+│  Analytics · Broadcast composer · User management        │
+└─────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────┐
+│              HUMAN ESCALATION INBOX                      │
+│  Chatwoot (open-source) or custom agent handoff          │
+└─────────────────────────────────────────────────────────┘</div>
+
+  <h3>Tech Stack Summary</h3>
+  <div class="grid3">
+    <div class="card"><h3>Backend (Primary)</h3><p>Node.js + Fastify — webhook handler, router, WhatsApp API client. Fast cold starts, async-native.</p></div>
+    <div class="card"><h3>AI Service</h3><p>Python + FastAPI + LangChain. Handles GPT calls, RAG, Whisper, prompt chaining. Separate microservice for independent scaling.</p></div>
+    <div class="card"><h3>Database</h3><p>PostgreSQL (main data). Redis (sessions, cache, queues). ChromaDB or Pinecone (vector embeddings for RAG).</p></div>
+    <div class="card"><h3>Frontend</h3><p>Next.js 14 admin dashboard. Hosted on Vercel or EC2. Role-based auth via NextAuth + JWT.</p></div>
+    <div class="card"><h3>WhatsApp API</h3><p>Meta WhatsApp Business Cloud API (preferred). Backup: Twilio WhatsApp for simpler setup. Both support webhooks + templates.</p></div>
+    <div class="card"><h3>Hosting</h3><p>AWS EC2 t3.medium (starter) → auto-scaling groups at scale. RDS for PostgreSQL. ElastiCache for Redis. CloudFront CDN.</p></div>
+  </div>
+
+  <h3>Key Integrations</h3>
+  <table>
+    <tr><th>Integration</th><th>Purpose</th><th>Tool</th></tr>
+    <tr><td>WhatsApp Cloud API</td><td>Send/receive messages, media, templates</td><td>Meta for Developers — free (pay per conversation)</td></tr>
+    <tr><td>LLM</td><td>NLU, response generation, content creation</td><td>OpenAI GPT-4o (primary), Gemini 1.5 Pro (fallback)</td></tr>
+    <tr><td>STT</td><td>Voice note transcription</td><td>OpenAI Whisper API</td></tr>
+    <tr><td>Vector DB</td><td>RAG over curriculum, FAQs</td><td>ChromaDB (self-hosted) or Pinecone (managed)</td></tr>
+    <tr><td>Queue</td><td>Async jobs, scheduled sends</td><td>BullMQ on Redis</td></tr>
+    <tr><td>Payment</td><td>Fee collection links</td><td>Razorpay (India) — payment link API</td></tr>
+    <tr><td>Human inbox</td><td>Escalation to staff</td><td>Chatwoot (open-source, self-hosted)</td></tr>
+    <tr><td>PDF generation</td><td>Reports, study materials</td><td>Puppeteer or pdfkit</td></tr>
+    <tr><td>Auth</td><td>Admin dashboard SSO</td><td>NextAuth + Google OAuth</td></tr>
+    <tr><td>Monitoring</td><td>Errors, latency, uptime</td><td>Sentry + Grafana + Uptime Robot</td></tr>
+  </table>
+</div>
+
+<!-- PANEL 4: DATABASE -->
+<div class="panel">
+  <h2>Database Schema</h2>
+  <p>PostgreSQL. All tables use UUID PKs. Soft deletes via <code>deleted_at</code>. Timestamps on every row.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>users</h3>
+      <ul>
+        <li><b>id</b> UUID PK</li>
+        <li><b>phone</b> VARCHAR unique — WhatsApp number</li>
+        <li><b>role</b> ENUM(student, teacher, parent, admin)</li>
+        <li><b>name</b> VARCHAR</li>
+        <li><b>preferred_language</b> ENUM(en, hi, hinglish)</li>
+        <li><b>center_id</b> FK → centers</li>
+        <li><b>verified_at</b> TIMESTAMP</li>
+        <li><b>created_at, deleted_at</b></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>students</h3>
+      <ul>
+        <li><b>id</b> UUID PK</li>
+        <li><b>user_id</b> FK → users</li>
+        <li><b>enrollment_no</b> VARCHAR unique</li>
+        <li><b>batch_id</b> FK → batches</li>
+        <li><b>parent_id</b> FK → users (role=parent)</li>
+        <li><b>grade, stream, section</b></li>
+        <li><b>roll_no</b> INT</li>
+        <li><b>admission_date</b> DATE</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>attendance</h3>
+      <ul>
+        <li><b>id</b> UUID PK</li>
+        <li><b>student_id</b> FK → students</li>
+        <li><b>class_id</b> FK → classes</li>
+        <li><b>date</b> DATE</li>
+        <li><b>status</b> ENUM(present, absent, late, excused)</li>
+        <li><b>marked_by</b> FK → users (teacher)</li>
+        <li><b>parent_notified_at</b> TIMESTAMP</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>performance</h3>
+      <ul>
+        <li><b>id</b> UUID PK</li>
+        <li><b>student_id</b> FK → students</li>
+        <li><b>subject_id</b> FK → subjects</li>
+        <li><b>assessment_type</b> ENUM(test, exam, assignment, quiz)</li>
+        <li><b>marks_obtained, max_marks</b> NUMERIC</li>
+        <li><b>percentage</b> NUMERIC (computed)</li>
+        <li><b>assessed_at</b> DATE</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>fees</h3>
+      <ul>
+        <li><b>id</b> UUID PK</li>
+        <li><b>student_id</b> FK → students</li>
+        <li><b>amount</b> NUMERIC</li>
+        <li><b>due_date</b> DATE</li>
+        <li><b>paid_at</b> TIMESTAMP nullable</li>
+        <li><b>payment_ref</b> VARCHAR (Razorpay ID)</li>
+        <li><b>status</b> ENUM(pending, paid, overdue, waived)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>assignments</h3>
+      <ul>
+        <li><b>id</b> UUID PK</li>
+        <li><b>batch_id</b> FK → batches</li>
+        <li><b>subject_id</b> FK → subjects</li>
+        <li><b>created_by</b> FK → users (teacher)</li>
+        <li><b>title, description</b> TEXT</li>
+        <li><b>due_at</b> TIMESTAMP</li>
+        <li><b>media_url</b> VARCHAR (S3 link)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>conversations</h3>
+      <ul>
+        <li><b>id</b> UUID PK</li>
+        <li><b>user_id</b> FK → users</li>
+        <li><b>session_id</b> VARCHAR (Redis key)</li>
+        <li><b>intent</b> VARCHAR (doubt/attendance/fee…)</li>
+        <li><b>message_in</b> TEXT</li>
+        <li><b>message_out</b> TEXT</li>
+        <li><b>model_used</b> VARCHAR</li>
+        <li><b>tokens_used</b> INT</li>
+        <li><b>escalated</b> BOOLEAN</li>
+        <li><b>created_at</b> TIMESTAMP</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>batches / centers / subjects</h3>
+      <ul>
+        <li><b>centers</b>: id, name, city, subscription_plan, created_at</li>
+        <li><b>batches</b>: id, center_id, name, year, timing</li>
+        <li><b>subjects</b>: id, center_id, name, code, syllabus_pdf_url</li>
+        <li><b>classes</b>: id, batch_id, subject_id, teacher_id, scheduled_at</li>
+        <li><b>faqs</b>: id, center_id, question, answer, vector_embedding</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Key Relationships</h3>
+  <div class="arch">users (1) ──── (1) students ──── (N) attendance
+users (1) ──── (1) students ──── (N) performance
+students (N) ──── (1) batches ──── (1) centers
+students (1) ──── (1) users[parent] ← parent link
+assignments (1) ──── (N) batches (via batch_id)
+conversations (N) ──── (1) users
+fees (N) ──── (1) students</div>
+
+  <h3>Indexing Strategy</h3>
+  <ul>
+    <li>Composite index on <code>attendance(student_id, date)</code> — most frequent query</li>
+    <li>Index on <code>users(phone)</code> — every webhook lookup</li>
+    <li>Index on <code>fees(student_id, status, due_date)</code> — cron fee reminders</li>
+    <li>Partial index on <code>fees WHERE status='pending'</code></li>
+    <li>pgvector extension on <code>faqs(embedding)</code> — similarity search for RAG</li>
+  </ul>
+</div>
+
+<!-- PANEL 5: CONVERSATION FLOWS -->
+<div class="panel">
+  <h2>Conversation Flow Design</h2>
+  <p>Sample dialogues for each persona. Bot is always role-aware from first lookup.</p>
+
+  <h3>Flow A — Student: Doubt Solving</h3>
+  <div class="chat">
+    <div class="lbl">Student (Rahul, Class 11 Physics)</div>
+    <div class="msg usr">bhai Newton ka 3rd law samajh nahi aaya</div>
+    <div class="msg bot">Hey Rahul! Newton's 3rd Law — har action ka ek equal aur opposite reaction hota hai 🔄<br><br>Real example: Tu jump karta hai toh:<br>→ Tu zameen ko neeche push karta hai (action)<br>→ Zameen tujhe upar push karti hai (reaction)<br><br>Want me to give you a practice problem on this?</div>
+    <div class="msg usr">haan do</div>
+    <div class="msg bot">Q: A 60 kg person pushes a 30 kg cart. Cart accelerates at 2 m/s². What force does the cart exert on the person?<br><br>Think before answering — hint: use Newton's 3rd Law directly 💡</div>
+    <div class="msg usr">60 N?</div>
+    <div class="msg bot">Almost! The force the cart exerts on person = 60 N, but direction matters. The answer is <b>60 N backwards</b> on the person.<br><br>Reasoning: F = ma = 30 × 2 = 60 N forward on cart → 60 N backward reaction on person.<br><br>Score: ✅ Concept right, missed direction. Want 2 more practice Qs?</div>
+  </div>
+
+  <hr class="sep">
+
+  <h3>Flow B — Parent: Attendance Alert + Fee</h3>
+  <div class="chat">
+    <div class="lbl">System → Parent (Sunita, mother of Priya)</div>
+    <div class="msg bot">📋 Attendance Alert — Priya (Class 10-A)<br><br>Priya was marked <b>absent</b> today (Mon, 14 Apr) in:<br>• Physics (10:00 AM)<br>• Chemistry (11:30 AM)<br><br>Reply <b>REASON</b> to send a note to her teacher, or <b>OK</b> to acknowledge.</div>
+    <div class="msg usr">REASON she had fever doctor visit</div>
+    <div class="msg bot">Note sent to Physics and Chemistry teachers ✅<br><br>Also, Priya's May fee of ₹4,500 is due on 30 Apr.<br>Reply <b>PAY</b> for an instant payment link or <b>IGNORE</b> to dismiss.</div>
+    <div class="msg usr">PAY</div>
+    <div class="msg bot">Here's your secure payment link (valid 24 hrs):<br>https://rzp.io/l/priya-may-fee<br><br>Amount: ₹4,500 | Powered by Razorpay 🔒<br>You'll get a receipt on WhatsApp once paid.</div>
+  </div>
+
+  <hr class="sep">
+
+  <h3>Flow C — Teacher: Performance Insight Request</h3>
+  <div class="chat">
+    <div class="lbl">Teacher (Mr. Sharma, Math)</div>
+    <div class="msg usr">give me class 10-A performance summary for last test</div>
+    <div class="msg bot">📊 <b>Class 10-A — Math Test #3 Summary</b><br><br>Avg Score: 64/100 | Top: 94 | Bottom: 28<br><br>Weak topics (below 50% by majority):<br>• Quadratic Equations (38% avg)<br>• Coordinate Geometry (41% avg)<br><br>At-risk students (below 40): Aman K, Divya S, Rohan M<br><br>Want me to generate a remedial quiz on Quadratics for this class?</div>
+    <div class="msg usr">yes generate quiz 10 questions</div>
+    <div class="msg bot">Generating 10 MCQs on Quadratic Equations... ⏳<br><br>[30 seconds later]<br><br>Quiz ready! Sending to Class 10-A batch now (23 students). They'll receive it in 2 mins.<br><br>You'll get a response summary once 80% complete.</div>
+  </div>
+
+  <hr class="sep">
+
+  <h3>Flow D — Escalation to Human</h3>
+  <div class="chat">
+    <div class="lbl">Student (frustrated tone detected)</div>
+    <div class="msg usr">yaar 5 baar same cheez puch chuka hoon phir bhi samajh nahi aaya kuch kaam nahi aa raha ye bot</div>
+    <div class="msg bot">Yaar, sorry sun! Lagta hai main tujhe properly help nahi kar paya 🙏<br><br>Main tujhe abhi <b>Rahul Sir</b> (Math Teacher) ke paas connect kar raha hoon — wo live available hai right now.<br><br>Ek sec hold kar...</div>
+    <div class="msg bot"><i>[Handoff to Chatwoot human inbox — Rahul Sir gets notification]</i><br><br>You're now connected with Rahul Sir. He'll respond shortly. Average wait: ~3 mins 🕐</div>
+  </div>
+</div>
+
+<!-- PANEL 6: AI PROMPTS -->
+<div class="panel">
+  <h2>AI Prompt Design</h2>
+  <p>All prompts use GPT-4o via LangChain. System prompt injected per role. Context window includes last 8 messages + student data snippet.</p>
+
+  <h3>Master System Prompt — Student Tutor</h3>
+  <div class="prompt-box">You are EduBot, a friendly AI tutor for {center_name} academic center.
+
+ROLE: Student tutor for {student_name}, Class {grade}, Batch {batch_name}.
+LANGUAGE: Respond in Hinglish (mix of Hindi and English). Keep it casual, friendly, never condescending.
+
+STUDENT CONTEXT:
+- Recent performance: {subject_scores_json}
+- Weak topics: {weak_topics}
+- Upcoming exams: {exam_schedule}
+- Attendance: {attendance_pct}%
+
+RULES:
+1. For homework/assignments: NEVER give direct answers. Use Socratic method — ask guiding questions, give hints.
+2. For concept doubts: Explain with real-world Indian examples. Use analogies the student will relate to.
+3. Always check understanding: end explanations with a quick question to verify.
+4. If student seems frustrated (3+ corrections, negative words): acknowledge emotion FIRST, then help.
+5. If question is outside academics, politely redirect.
+6. For sensitive topics (mental health, family problems): respond with empathy, suggest speaking to counselor. Do NOT give advice.
+7. NEVER hallucinate student data. Only use data from STUDENT CONTEXT above.
+8. Max response length: 150 words per turn. Use bullets for complex explanations.
+
+ESCALATION TRIGGER: If student says "talk to teacher", "not understanding", "galat answer", after 3 attempts → route to human.
+
+Today's date: {current_date}. Current session topic: {session_topic}.</div>
+
+  <h3>Parent Notification Prompt</h3>
+  <div class="prompt-box">Generate a WhatsApp message for a parent about their child's status.
+
+Child: {student_name}, Class {grade}
+Event Type: {event_type} [attendance_alert | fee_reminder | performance_digest | exam_result]
+Data: {event_data_json}
+
+RULES:
+- Tone: Warm but factual. Like a trusted teacher calling.
+- Length: Max 80 words.
+- Language: Simple English or Hindi based on {parent_preferred_language}.
+- Always end with ONE clear action (Reply X / Click link / Call us).
+- Never use scary language (e.g., "failing", "serious problem") — use constructive framing.
+- Include child's name in first sentence.
+- If good news: celebrate briefly before any caveats.</div>
+
+  <h3>Teacher Content Generation Prompt</h3>
+  <div class="prompt-box">You are an expert curriculum assistant for {subject} teachers in India (CBSE/ICSE/State Board).
+
+Task: {task_type} [quiz_generation | note_summary | lesson_plan | assignment_creation]
+Class: {grade} | Chapter: {chapter} | Topic: {topic}
+Difficulty: {difficulty_level} [easy | medium | hard | mixed]
+Count: {item_count}
+
+For QUIZ GENERATION:
+- Generate MCQs with 4 options each. Format: numbered list.
+- Mark correct answer with [CORRECT] after the option.
+- Add brief explanation for each answer (1 sentence).
+- Bloom's taxonomy mix: 40% knowledge, 40% application, 20% analysis.
+
+For NOTE SUMMARY:
+- Extract key concepts, formulas, definitions.
+- Use bullet points. Max 200 words.
+- End with "5 important points to remember."
+
+Output as structured JSON for easy parsing.</div>
+
+  <h3>Intent Classification Prompt</h3>
+  <div class="prompt-box">Classify the user message into ONE intent from this list:
+[doubt_solving, homework_help, exam_prep, attendance_check, performance_check, 
+ fee_inquiry, schedule_query, announcement, escalation_request, teacher_message_relay,
+ quiz_request, study_plan, reminder_set, small_talk, out_of_scope]
+
+Message: "{user_message}"
+User role: {role}
+Previous intent: {prev_intent}
+
+Respond with JSON ONLY:
+{"intent": "...", "confidence": 0.0-1.0, "subject_hint": "...", "urgency": "low|medium|high"}</div>
+
+  <h3>Hinglish Handling Notes</h3>
+  <table>
+    <tr><th>Input Pattern</th><th>Interpretation</th><th>Response Style</th></tr>
+    <tr><td>"bhai samajh nahi aaya"</td><td>Doubt + frustration signal</td><td>Empathy first, then explain</td></tr>
+    <tr><td>"kal exam hai kya"</td><td>Schedule query, high urgency</td><td>Direct answer with time + location</td></tr>
+    <tr><td>"mummy ko bata do fees bharna hai"</td><td>Parent fee alert request</td><td>Trigger fee reminder to parent_id</td></tr>
+    <tr><td>"aaj class hai?"</td><td>Schedule query</td><td>Check classes table for today</td></tr>
+  </table>
+</div>
+
+<!-- PANEL 7: MONETIZATION -->
+<div class="panel">
+  <h2>Monetization Strategy</h2>
+  <p>B2B SaaS model. Sell to academic centers (institutes, coaching centers, schools), not individual users.</p>
+
+  <div class="grid3">
+    <div class="card">
+      <h3>Starter — ₹2,999/mo</h3>
+      <ul>
+        <li>1 center, up to 200 students</li>
+        <li>Student + Parent features (MVP)</li>
+        <li>1 WhatsApp number</li>
+        <li>Basic analytics dashboard</li>
+        <li>Email support</li>
+      </ul>
+    </div>
+    <div class="card" style="border:1.5px solid var(--color-border-info)">
+      <div style="font-size:10px;background:var(--color-background-info);color:var(--color-text-info);padding:2px 8px;border-radius:3px;margin-bottom:8px;display:inline-block;font-weight:500">Most Popular</div>
+      <h3>Growth — ₹7,999/mo</h3>
+      <ul>
+        <li>1 center, up to 1,000 students</li>
+        <li>All 4 roles fully enabled</li>
+        <li>Teacher AI content tools</li>
+        <li>Fee payment integration</li>
+        <li>Priority WhatsApp support</li>
+        <li>Custom bot name/branding</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Enterprise — Custom</h3>
+      <ul>
+        <li>Multiple centers / branches</li>
+        <li>Custom AI persona + language</li>
+        <li>On-premise data hosting option</li>
+        <li>ERP integration (Tally, SAP)</li>
+        <li>Dedicated CSM</li>
+        <li>SLA 99.9% uptime guarantee</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Revenue Levers</h3>
+  <table>
+    <tr><th>Revenue Stream</th><th>Mechanism</th><th>Est. Margin</th></tr>
+    <tr><td>SaaS subscription</td><td>Monthly/annual (20% discount annual) per center</td><td>70-80%</td></tr>
+    <tr><td>Usage overage</td><td>₹1 per student above plan limit per month</td><td>90%</td></tr>
+    <tr><td>AI token pass-through</td><td>Include AI cost in plan; charge premium on heavy usage</td><td>40-60%</td></tr>
+    <tr><td>Payment processing cut</td><td>0.5-1% on fee payments collected via Razorpay integration</td><td>~0.3% net</td></tr>
+    <tr><td>Setup + onboarding fee</td><td>₹5,000–₹15,000 one-time per center</td><td>85%</td></tr>
+    <tr><td>White-label license</td><td>Sell to ed-tech platforms who want to embed under their brand</td><td>60%</td></tr>
+  </table>
+
+  <h3>Unit Economics (Year 1 Target)</h3>
+  <div class="grid3">
+    <div class="stat card"><div class="num">25</div><div class="lbl2">Centers by M12</div></div>
+    <div class="stat card"><div class="num">₹3.2L</div><div class="lbl2">MRR at M12</div></div>
+    <div class="stat card"><div class="num">₹18K</div><div class="lbl2">Avg ACV per center</div></div>
+  </div>
+
+  <h3>Sales Motion</h3>
+  <div class="flow">
+    <div class="fstep"><div class="fnum">1</div><div><b>Inbound:</b> WhatsApp demo request → 15-min Loom video + self-serve trial (14 days, 30 students)</div></div>
+    <div class="fstep"><div class="fnum">2</div><div><b>Outbound:</b> Target coaching centers 200-1000 students via LinkedIn + cold email. Offer free setup for testimonial.</div></div>
+    <div class="fstep"><div class="fnum">3</div><div><b>Referral:</b> Teacher shares "EduBot" with another center → 1 month free for both</div></div>
+    <div class="fstep"><div class="fnum">4</div><div><b>Channel:</b> Ed-tech resellers, ERP vendors (Fedena, Tally EduEdge) as distribution partners</div></div>
+  </div>
+</div>
+
+<!-- PANEL 8: ROADMAP -->
+<div class="panel">
+  <h2>Development Roadmap</h2>
+  <p>16-week plan. Solo team of 2 devs + 1 PM. Adjust timelines for larger teams.</p>
+
+  <h3>Phase 1 — Foundation (Weeks 1–4)</h3>
+  <div class="week"><div class="wk-num">Week 1</div><div class="wk-body">Setup: Meta WhatsApp Business API approval, phone number provisioning, Meta app + webhook verification. Dev environment: Docker compose (Node + Postgres + Redis). GitHub repo structure.</div></div>
+  <div class="week"><div class="wk-num">Week 2</div><div class="wk-body">Core message router: receive WhatsApp webhook → parse sender → role lookup → basic echo reply. User registration flow: send "Hi" → OTP via WhatsApp → role detection → DB user creation.</div></div>
+  <div class="week"><div class="wk-num">Week 3</div><div class="wk-body">Database schema implementation (all tables). Basic CRUD API (FastAPI). Redis session management. Intent classifier (GPT-3.5 turbo call — cheap for classification).</div></div>
+  <div class="week"><div class="wk-num">Week 4</div><div class="wk-body">AI Engine v1: GPT-4o student tutor with system prompt. Basic doubt solving. Hinglish response testing. End of week: internal demo with 5 real students (dogfood test).</div></div>
+
+  <h3>Phase 2 — Core Features (Weeks 5–8)</h3>
+  <div class="week"><div class="wk-num">Week 5</div><div class="wk-body">Student features: attendance check, performance query, exam schedule. All read-only queries against DB. WhatsApp list messages for menus.</div></div>
+  <div class="week"><div class="wk-num">Week 6</div><div class="wk-body">Parent features: attendance alert trigger on teacher mark. Fee reminder cron job. Parent ↔ teacher relay. Razorpay payment link generation.</div></div>
+  <div class="week"><div class="wk-num">Week 7</div><div class="wk-body">Teacher features: performance summary query. Quiz generation (GPT → JSON → batch send). Assignment broadcast via WhatsApp template. Class announcements.</div></div>
+  <div class="week"><div class="wk-num">Week 8</div><div class="wk-body">Escalation to human: Chatwoot integration. Frustration signal detection. Agent handoff + takeback. BullMQ scheduler for all cron jobs. <b>Beta launch: 1 pilot center, real students.</b></div></div>
+
+  <h3>Phase 3 — Intelligence (Weeks 9–12)</h3>
+  <div class="week"><div class="wk-num">Week 9</div><div class="wk-body">RAG pipeline: ingest curriculum PDFs → chunk → embed (text-embedding-3-small) → ChromaDB. Bot now answers from actual syllabus content, not just GPT general knowledge.</div></div>
+  <div class="week"><div class="wk-num">Week 10</div><div class="wk-body">Admin dashboard v1 (Next.js): center analytics, attendance heatmaps, fee status, conversation logs. Role-based auth. Management WhatsApp daily digest.</div></div>
+  <div class="week"><div class="wk-num">Week 11</div><div class="wk-body">Voice note support (Whisper STT). Image-based doubt solving (GPT-4o Vision). Study plan generator (performance data → GPT → structured weekly plan).</div></div>
+  <div class="week"><div class="wk-num">Week 12</div><div class="wk-body">Multi-language polish. Hinglish fine-tuning. Prompt A/B testing framework. Load testing (simulate 500 concurrent users). Fix bottlenecks. <b>Production-ready checkpoint.</b></div></div>
+
+  <h3>Phase 4 — Scale & Launch (Weeks 13–16)</h3>
+  <div class="week"><div class="wk-num">Week 13</div><div class="wk-body">Security audit: JWT validation, phone number spoofing prevention, DPDP compliance review, rate limiting, PII masking in logs. Pen test on webhook endpoint.</div></div>
+  <div class="week"><div class="wk-num">Week 14</div><div class="wk-body">Multi-center architecture: center_id isolation, separate WhatsApp numbers per center (or shared number with routing), onboarding flow for new centers.</div></div>
+  <div class="week"><div class="wk-num">Week 15</div><div class="wk-body">Marketing site, demo WhatsApp number, pricing page. Outreach to 50 coaching centers. Sales collateral (1-pager, Loom demo video). Onboard 3 paid pilot centers.</div></div>
+  <div class="week"><div class="wk-num">Week 16</div><div class="wk-body"><b>Public Launch.</b> Product Hunt listing. LinkedIn content blitz. Referral program activation. Target: 10 paying centers by end of month. Monitor SLAs, fix live issues rapidly.</div></div>
+</div>
+
+<!-- PANEL 9: COSTS -->
+<div class="panel">
+  <h2>Cost Estimation</h2>
+  <p>Monthly operational costs. Assumes 5 centers × 300 students each = 1,500 active students at launch.</p>
+
+  <h3>Infrastructure (AWS)</h3>
+  <div class="card" style="margin-bottom:12px">
+    <div class="cost-row"><span>EC2 t3.medium (2 vCPU, 4GB) × 2</span><span>₹5,800/mo</span></div>
+    <div class="cost-row"><span>RDS PostgreSQL db.t3.micro</span><span>₹2,100/mo</span></div>
+    <div class="cost-row"><span>ElastiCache Redis t3.micro</span><span>₹1,400/mo</span></div>
+    <div class="cost-row"><span>S3 storage (media files, PDFs) 50GB</span><span>₹500/mo</span></div>
+    <div class="cost-row"><span>Data transfer + CloudFront CDN</span><span>₹700/mo</span></div>
+    <div class="cost-row"><b>Total Infrastructure</b><b>~₹10,500/mo</b></div>
+  </div>
+
+  <h3>AI API Costs (GPT-4o)</h3>
+  <div class="card" style="margin-bottom:12px">
+    <div class="cost-row"><span>Doubt solving: 1,500 students × 5 queries/day × 30 days × $0.002</span><span>₹18,000/mo</span></div>
+    <div class="cost-row"><span>Content gen for teachers: 50 teachers × 10 tasks/day × $0.01</span><span>₹12,400/mo</span></div>
+    <div class="cost-row"><span>Intent classification (GPT-3.5): high volume, low cost</span><span>₹2,000/mo</span></div>
+    <div class="cost-row"><span>Whisper STT (voice notes): est. 500 mins/mo</span><span>₹500/mo</span></div>
+    <div class="cost-row"><span>Embeddings (text-embedding-3-small)</span><span>₹300/mo</span></div>
+    <div class="cost-row"><b>Total AI API</b><b>~₹33,200/mo</b></div>
+  </div>
+
+  <h3>Third-Party Services</h3>
+  <div class="card" style="margin-bottom:12px">
+    <div class="cost-row"><span>Meta WhatsApp Cloud API (per conversation charge)</span><span>₹4,500/mo</span></div>
+    <div class="cost-row"><span>Razorpay (payment processing, pass-through)</span><span>~₹0 net (charged to parent)</span></div>
+    <div class="cost-row"><span>Chatwoot (open-source, self-hosted — ops cost only)</span><span>₹500/mo</span></div>
+    <div class="cost-row"><span>Sentry error monitoring (free tier)</span><span>₹0</span></div>
+    <div class="cost-row"><span>Vercel (admin dashboard hosting)</span><span>₹1,500/mo</span></div>
+    <div class="cost-row"><b>Total Third-Party</b><b>~₹6,500/mo</b></div>
+  </div>
+
+  <h3>Total Cost Summary</h3>
+  <div class="card">
+    <div class="cost-row"><span>Infrastructure</span><span>₹10,500</span></div>
+    <div class="cost-row"><span>AI APIs</span><span>₹33,200</span></div>
+    <div class="cost-row"><span>Third-party services</span><span>₹6,500</span></div>
+    <div class="cost-row"><span>Domain, SSL, misc tools</span><span>₹1,000</span></div>
+    <div class="cost-row"><b>Total Monthly COGS (5 centers)</b><b>~₹51,200/mo</b></div>
+    <div class="cost-row"><span>Revenue at 5 centers (avg ₹6K/mo)</span><span>₹30,000/mo</span></div>
+    <div class="cost-row" style="color:var(--color-text-danger)"><span><b>Month 1–3 burn (pre-revenue ramp)</b></span><span><b>~₹50K/mo</b></span></div>
+  </div>
+
+  <h3>Break-Even Analysis</h3>
+  <ul>
+    <li>Break-even at <b>~18 centers</b> (Growth plan avg) — approximately Month 6–7</li>
+    <li>AI cost per student drops ~40% as you hit OpenAI volume tier at scale</li>
+    <li>Infrastructure auto-scaling: cost scales sub-linearly (10× users ≠ 10× infra cost)</li>
+    <li>Recommended seed budget: <b>₹8–12 lakhs</b> for 12-month runway</li>
+  </ul>
+
+  <h3>One-Time Setup Costs</h3>
+  <table>
+    <tr><th>Item</th><th>Cost</th></tr>
+    <tr><td>Meta WhatsApp Business API setup (verification)</td><td>₹0 (free)</td></tr>
+    <tr><td>Domain + SSL certificates</td><td>₹2,000/yr</td></tr>
+    <tr><td>Dev tools (Linear, Figma, etc.)</td><td>₹3,000/mo</td></tr>
+    <tr><td>Legal (Privacy policy, T&C drafting)</td><td>₹15,000 one-time</td></tr>
+    <tr><td>AWS initial setup + architecture</td><td>₹0 (your time)</td></tr>
+  </table>
+</div>
+
+<!-- PANEL 10: RISKS -->
+<div class="panel">
+  <h2>Risks, Challenges & Mitigations</h2>
+
+  <div class="risk">
+    <div><div class="rsev hi">HIGH</div></div>
+    <div>
+      <b>Meta WhatsApp API Policy Violations</b><br>
+      <span style="font-size:12px;color:var(--color-text-secondary)">Risk: Meta bans number for policy violation (spam, unapproved template). Business stops instantly.</span><br>
+      <span style="font-size:12px">Fix: Use only pre-approved message templates for outbound. Never blast more than policy allows. Keep opt-out mechanism. Have backup Twilio number ready. Read Meta's commerce policy monthly.</span>
+    </div>
+  </div>
+
+  <div class="risk">
+    <div><div class="rsev hi">HIGH</div></div>
+    <div>
+      <b>AI Hallucination on Student Data</b><br>
+      <span style="font-size:12px;color:var(--color-text-secondary)">Risk: GPT fabricates attendance %, marks, or fee status. Parent acts on wrong data. Trust destroyed.</span><br>
+      <span style="font-size:12px">Fix: NEVER pass student data through GPT for factual lookup. All data queries hit DB directly. GPT only used for language generation, explanation, and content creation. Add "data accuracy disclaimer" in bot intro.</span>
+    </div>
+  </div>
+
+  <div class="risk">
+    <div><div class="rsev hi">HIGH</div></div>
+    <div>
+      <b>Data Privacy (DPDP Act 2023)</b><br>
+      <span style="font-size:12px;color:var(--color-text-secondary)">Risk: Student data (especially minors) not handled per Indian law. Legal liability.</span><br>
+      <span style="font-size:12px">Fix: Explicit consent at onboarding. Data stored in India (AWS Mumbai). No student data sent to third-party ML APIs without anonymization. Parental consent for students under 18. Right to delete flow.</span>
+    </div>
+  </div>
+
+  <div class="risk">
+    <div><div class="rsev med">MED</div></div>
+    <div>
+      <b>OpenAI API Latency / Outages</b><br>
+      <span style="font-size:12px;color:var(--color-text-secondary)">Risk: GPT API slow (>5s) or down. Bot appears broken during class hours.</span><br>
+      <span style="font-size:12px">Fix: Implement fallback to Gemini 1.5 Pro via LangChain. Cache common query responses in Redis (FAQ responses don't need fresh LLM call each time). Show "typing..." indicator; set 8s timeout + graceful error message.</span>
+    </div>
+  </div>
+
+  <div class="risk">
+    <div><div class="rsev med">MED</div></div>
+    <div>
+      <b>WhatsApp Message Delivery Failures</b><br>
+      <span style="font-size:12px;color:var(--color-text-secondary)">Risk: Parent doesn't receive attendance alert because message failed silently.</span><br>
+      <span style="font-size:12px">Fix: Implement delivery receipt webhook tracking. Retry with exponential backoff (3 attempts). Log all send failures. Fallback: SMS via Twilio for critical alerts (fees, exams) if WhatsApp fails after 3 retries.</span>
+    </div>
+  </div>
+
+  <div class="risk">
+    <div><div class="rsev med">MED</div></div>
+    <div>
+      <b>Teacher Adoption Resistance</b><br>
+      <span style="font-size:12px;color:var(--color-text-secondary)">Risk: Teachers feel bot replaces them. Refuse to use. Product fails without teacher data input.</span><br>
+      <span style="font-size:12px">Fix: Position as "teacher's assistant", never replacement. Show teachers how it saves 2 hrs/day. Run 1-hr training workshop per center. Give teachers ability to override any bot response. Highlight teacher attribution in student-facing messages.</span>
+    </div>
+  </div>
+
+  <div class="risk">
+    <div><div class="rsev lo">LOW</div></div>
+    <div>
+      <b>Session State Loss (Redis Crash)</b><br>
+      <span style="font-size:12px;color:var(--color-text-secondary)">Risk: Redis crash wipes active conversation contexts mid-session.</span><br>
+      <span style="font-size:12px">Fix: Redis AOF persistence enabled. Fallback: if session not found, bot gracefully asks "Let's continue — what were you asking about?" rather than crashing. Sessions are resumable, not stateful transactions.</span>
+    </div>
+  </div>
+
+  <div class="risk">
+    <div><div class="rsev lo">LOW</div></div>
+    <div>
+      <b>Multi-language / Script Handling</b><br>
+      <span style="font-size:12px;color:var(--color-text-secondary)">Risk: Devanagari script input confuses parser; regional language students can't use bot.</span><br>
+      <span style="font-size:12px">Fix: GPT-4o handles Devanagari natively. Test with actual Hindi-script inputs in QA. For regional languages (Telugu, Tamil): use Google Translate API as pre/post-processing layer for Phase 2.</span>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL 11: GROWTH -->
+<div class="panel">
+  <h2>Growth Strategy</h2>
+  <p>Scale from 1 pilot center to 100+ centers in 24 months. Three expansion vectors: depth, geography, adjacency.</p>
+
+  <h3>Flywheel</h3>
+  <div class="flow">
+    <div class="fstep"><div class="fnum">→</div><div>More students use bot → more conversation data → better AI responses → higher student satisfaction</div></div>
+    <div class="fstep"><div class="fnum">→</div><div>Satisfied students → parents refer center → center grows → upgrades to higher plan</div></div>
+    <div class="fstep"><div class="fnum">→</div><div>More centers → more curriculum data for RAG → better content quality → easier sales</div></div>
+  </div>
+
+  <h3>Geographic Expansion Phases</h3>
+  <table>
+    <tr><th>Phase</th><th>Timeline</th><th>Target</th><th>Strategy</th></tr>
+    <tr><td>City 1 (Home base)</td><td>M1–M6</td><td>10–15 centers</td><td>Direct sales, founder-led, learn what works</td></tr>
+    <tr><td>Top 5 Tier-2 cities</td><td>M7–M12</td><td>40–60 centers</td><td>Inside sales team, regional WhatsApp groups</td></tr>
+    <tr><td>All of India</td><td>M13–M24</td><td>200+ centers</td><td>Channel partners, resellers, state board tie-ups</td></tr>
+    <tr><td>SEA / MENA</td><td>M25+</td><td>International</td><td>White-label product to ed-tech platforms abroad</td></tr>
+  </table>
+
+  <h3>Product-Led Growth Tactics</h3>
+  <ul>
+    <li><b>Free tier hook:</b> Any center gets 30 students free forever — enough to feel value, too small to run at scale</li>
+    <li><b>Viral loop:</b> Student shares bot answers in class WhatsApp group → classmates onboard → organic growth</li>
+    <li><b>"Powered by EduBot" branding:</b> On all messages (removable on Enterprise) — free advertising in every parent group</li>
+    <li><b>Public demo number:</b> Any teacher can text +91-XXXX and try the bot in 2 min — zero sales friction</li>
+    <li><b>Annual report feature:</b> End-of-year AI-generated student progress PDF — centers share with parents as value-add, EduBot branding throughout</li>
+  </ul>
+
+  <h3>Partnership Channels</h3>
+  <div class="grid2">
+    <div class="card"><h3>ERP / SIS Vendors</h3><p>Fedena, MyClassBoard, iGurukul — integrate as WhatsApp layer on top of their existing student data. Win-win: they get AI features, we get distribution.</p></div>
+    <div class="card"><h3>Ed-Tech Platforms</h3><p>Offer white-label API to platforms like Classplus, Teachmint — they embed EduBot inside their app as AI tutor. Revenue share model.</p></div>
+    <div class="card"><h3>Coaching Franchises</h3><p>Target FIITJEE, Aakash, Allen regional franchisees — single agreement covers 50–100 centers instantly. High deal value, long sales cycle.</p></div>
+    <div class="card"><h3>State Governments</h3><p>Digital India, NEP 2020 push. Pilot with state board schools via CSR or ed-tech grant programs. Brand credibility multiplier.</p></div>
+  </div>
+
+  <h3>Metrics to Track</h3>
+  <table>
+    <tr><th>Metric</th><th>Target (M12)</th><th>Why it matters</th></tr>
+    <tr><td>DAU/MAU ratio per center</td><td>&gt;40%</td><td>Bot stickiness — low = centers will churn</td></tr>
+    <tr><td>Avg response latency</td><td>&lt;3 seconds</td><td>WhatsApp expectation is real-time chat</td></tr>
+    <tr><td>Escalation rate</td><td>&lt;8%</td><td>High = bot not resolving enough; low = bot too rigid</td></tr>
+    <tr><td>Net Revenue Retention</td><td>&gt;110%</td><td>Expansion revenue from plan upgrades</td></tr>
+    <tr><td>Center churn rate</td><td>&lt;3%/mo</td><td>Key SaaS health metric</td></tr>
+    <tr><td>Student satisfaction (CSAT)</td><td>&gt;4.2/5</td><td>Collect via post-session "Rate this help 1-5"</td></tr>
+  </table>
+</div>
+
+</div>
+
+<script>
+const tabs = document.querySelectorAll('.tab');
+const panels = document.querySelectorAll('.panel');
+function show(i) {
+  tabs.forEach((t,j) => t.classList.toggle('active', i===j));
+  panels.forEach((p,j) => p.classList.toggle('active', i===j));
+}
+</script>
